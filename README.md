@@ -21,8 +21,8 @@ psql "$DATABASE_URL" -f sql/seed.sql   # (optionnel)
 
 ```bash
 npm run dev
-# http://localhost:3000/health
-# http://localhost:3000/api-docs
+# http://localhost:3002/health
+# http://localhost:3002/api-docs
 ```
 
 5. **Lancer les tests** :
@@ -39,6 +39,7 @@ src/
   server.js
   db.js
   swagger.js
+  testDB.js
   middleware/errorHandler.js
   controllers/
     filmsController.js
@@ -52,7 +53,29 @@ sql/
 tests/
   health.test.js
   films.test.js
+  reviews.test.js
 ```
+
+## 🧱 Fonctionnalités
+
+- **CRUD complet pour films :**
+    - GET /films — lister tous les films
+    - GET /films/:id — récupérer un film par ID
+    - POST /films — créer un nouveau film
+    - PUT /films/:id — mettre à jour un film existant
+    - DELETE /films/:id — supprimer un film
+
+- **CRUD complet pour reviews :**
+    - GET /films/:film_id/reviews — lister les critiques d’un film
+    - POST /films/:film_id/reviews — ajouter une critique
+    - DELETE /reviews/:id — supprimer une critique
+
+- **Gestion des erreurs centralisée dans middleware/errorHandler.js**
+
+- **Validation des champs (ex: titre requis, rating entre 0 et 5)**
+
+- **Pagination possible sur les reviews (limit, offset)**
+
 
 ## 🧱 À compléter pour le projet
 
