@@ -1,5 +1,6 @@
 import request from "supertest";
 import app from "../src/app.js";
+import { pool } from "../src/db.js";
 
 describe("Healthcheck", () => {
   it("GET /health -> 200", async () => {
@@ -7,4 +8,9 @@ describe("Healthcheck", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body).toHaveProperty("status", "ok");
   });
+});
+
+afterAll(async () => {
+  // Fermer le pool de connexions après tous les tests
+  await pool.end();
 });
